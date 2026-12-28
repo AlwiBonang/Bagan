@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.Bagan" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#4CC3BA</item>
+        <item name="android:windowBackground">@color/surface</item>
+    </style>
+</resources>
