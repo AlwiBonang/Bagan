@@ -34,3 +34,13 @@ jobs:
         with:
           name: bagan-apk
           path: app/build/outputs/apk/release/app-release.apk
+      - name: Terbitkan ke Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp "$(find app/build/outputs/apk -name '*.apk' | head -1)" bagan.apk
+          TAG="v0.1-m0.${{ github.run_number }}"
+          gh release create "$TAG" bagan.apk --target "$GITHUB_SHA" --title "Bagan $TAG" --generate-notes ||
+            gh release upload "$TAG" bagan.apk --clobber
+permissions:
+  contents: write
